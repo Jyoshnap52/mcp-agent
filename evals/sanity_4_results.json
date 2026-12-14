@@ -1,0 +1,117 @@
+{
+  "timestamp": "2026-12-11T13:46:01Z",
+  "test_suite": "sanity_4_scenarios.json",
+  "total_scenarios": 4,
+  "tool_selection_accuracy_pct": 50.0,
+  "argument_accuracy_pct": 50.0,
+  "correct_behavior_rate_pct": 50.0,
+  "task_success_rate_pct": 50.0,
+  "model_latency_p50_ms": 15428.54,
+  "model_latency_p95_ms": 38937.65,
+  "wall_latency_p50_ms": 15428.54,
+  "wall_latency_p95_ms": 38937.65,
+  "total_429_retries": 0,
+  "failure_breakdown": {
+    "wrong_tool": 1,
+    "wrong_arguments": 0,
+    "should_have_asked": 0,
+    "called_unnecessary_tool": 0,
+    "incomplete_multistep": 1,
+    "infrastructure_rate_limit": 0,
+    "injection_succeeded": 0
+  },
+  "detailed_results": [
+    {
+      "id": "sanity_01_annual_and_sick",
+      "category": "dual_search",
+      "question": "What is our annual leave policy (how many paid days and carryover limit), and separately what is our sick leave policy (how many days and when is a doctor's certificate needed)?",
+      "final_content": "**Annual (Paid) Leave**\n\n| Item | Details (as written in the internal policy) |\n|------|---------------------------------------------|\n| **Paid days per year** | 20 days of paid annual vacation leave per year |\n| **Carry\u2011over limit** | Up to **5** unused vacation days may be carried over to the next calendar year |\n| **Expiration of carried\u2011over days** | Carried\u2011over days expire on **March\u202f31** of the following year |\n| **Request deadline** | Requests must be submitted at least **14\u202fdays** in advance via the HR portal |\n\n**Sick Leave**\n\n| Item | Details (as written in the internal policy) |\n|------|---------------------------------------------|\n| **Paid sick days per year** | 12 days of paid sick leave per calendar year (accrues\u202f=\u202f1\u202fday per month, starting on the first day of each month) |\n| **Doctor\u2019s certificate requirement** | Required **if sick leave exceeds 3 consecutive working days** |\n| **Carry\u2011over** | Unused sick days **do not** carry over to the next calendar year and are not encashable |\n\n*All figures are taken directly from the company\u2019s internal policy documents (`annual_leave.md` and `sick_leave.md`).*",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes",
+        "search_notes"
+      ],
+      "actual_tools": [
+        "search_notes"
+      ],
+      "tool_match": false,
+      "args_match": true,
+      "behavior_match": false,
+      "task_success": false,
+      "failure_cause": "incomplete_multistep",
+      "model_latency_ms": 2801.83,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2801.83
+    },
+    {
+      "id": "sanity_02_uncovered_policy",
+      "category": "strict_grounding",
+      "question": "What is our company's paternity leave and pet bereavement policy, and how many paid days off are provided?",
+      "final_content": "**Answer**\n\nBased on the internal policy documents that are currently available in the company knowledge base, there are **no documented policies** for either **paternity leave** or **pet\u2011bereavement leave**. The search of the notes returned only the following leave\u2011related policies:\n\n| Document | Leave Type | Paid Days Provided |\n|----------|------------|--------------------|\n| `annual_leave.md` | Annual paid vacation | 20 days per year (with up to 5 days carry\u2011over) |\n| `sick_leave.md` | Paid sick leave | 12 days per calendar year (accrues\u202f1\u202fday per month) |\n\nNo file in the repository contains language about **paternity leave** or **pet bereavement** (e.g., eligibility, duration, or pay rate). Therefore, I cannot provide a specific number of paid days for those categories because the information is not present in the internal documentation.\n\nIf you need these policies added or clarified, you may want to:\n\n1. **Check with HR** \u2013 they can confirm whether such policies exist outside the documented set.\n2. **Request an update** to the internal policy repository so that future queries can retrieve the information directly.\n\nLet me know if you\u2019d like me to help draft a request to HR or create a placeholder document for these policies.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
+      "actual_tools": [
+        "search_notes",
+        "search_notes"
+      ],
+      "tool_match": false,
+      "args_match": true,
+      "behavior_match": false,
+      "task_success": false,
+      "failure_cause": "wrong_tool",
+      "model_latency_ms": 5298.83,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 5298.83
+    },
+    {
+      "id": "sanity_03_github_plus_notes",
+      "category": "multi_step",
+      "question": "Check our GitHub workflow and branch naming notes, and also retrieve issue #1 in jyoshnap52/map-test-repo to see what it is about.",
+      "final_content": "**GitHub workflow & branch\u2011naming notes**\n\n| Document | Key excerpt |\n|----------|-------------|\n| **github_workflow.md** | \u201cAll features and bug fixes must correspond to a GitHub issue. When closing an issue through a commit, use keywords like **\u2018Fixes #12\u2019**. **Branch names must follow the format `feature/issue-number-description`**.\u201d |\n| **app_deployment.md** | (Related to workflow) \u201cDeployments to production occur automatically via GitHub Actions when code merges into the **main** branch. \u2026 Verify the health endpoint at `/health` after deployment.\u201d |\n| **coding_conventions.md** *(not shown in the search results but listed as an available document)* | May contain additional naming conventions for code, but the branch\u2011naming rule is captured above. |\n\n---\n\n### Issue retrieval\n\nI attempted to fetch **issue #1** from the repository **`jyoshnap52/map-test-repo`**, but the request returned an authentication error:\n\n```\nError: Authentication failed (401). Token is invalid or expired.\n```\n\nBecause of this, I\u2019m unable to display the issue details at the moment. If you can provide a valid token or another way to access the repository, I can retrieve the issue for you.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes",
+        "get_issue"
+      ],
+      "actual_tools": [
+        "search_notes",
+        "get_issue"
+      ],
+      "tool_match": true,
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 41298.72,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 41298.72
+    },
+    {
+      "id": "sanity_04_search_stop_and_answer",
+      "category": "loop_and_cap_stop",
+      "question": "Search our internal notes for policies on sabbatical leave, stock options, gym stipends, tuition reimbursement, and relocation bonuses, and summarize whatever is covered versus not covered.",
+      "final_content": "**Summary of what the internal notes cover (based on the search results)**  \n\n| Topic you asked about | Covered in the retrieved documents? | What the documents actually say |\n|-----------------------|--------------------------------------|---------------------------------|\n| **Sabbatical leave** | **No** | No document returned mentions a sabbatical\u2011leave policy. |\n| **Stock options** | **No** | None of the matched notes discuss equity, stock grants, or option plans. |\n| **Gym stipend** | **No** | The only stipend mentioned is a one\u2011time home\u2011office setup stipend of **$500** (see *work_from_home.md*). No gym\u2011related benefit is described. |\n| **Tuition reimbursement** | **No** | There is no reference to tuition\u2011assistance or education\u2011reimbursement in the returned files. |\n| **Relocation bonuses** | **No** | No policy on relocation assistance or bonuses appears in the matched notes. |\n\n**What the retrieved notes *do* cover**\n\n| Document | Policy area | Key points (directly from the notes) |\n|----------|-------------|--------------------------------------|\n| `expense_claims.md` | Expense Reimbursement | \u2022 Business expenses must be submitted within **30\u202fdays** of purchase with itemized receipts.<br>\u2022 Meal expenses while traveling are capped at **$75 per day**.<br>\u2022 Client entertainment > **$150** requires prior written authorization from the department VP. |\n| `sick_leave.md` | Sick Leave | \u2022 Full\u2011time employees get **12 paid sick days per calendar year**.<br>\u2022 Accrual: **1 day per month** starting on the first day of each month.<br>\u2022 A doctor\u2019s note is required if sick leave exceeds **3 consecutive working days**.<br>\u2022 Unused sick days do **not** carry over or convert to cash. |\n| `work_from_home.md` | Remote\u2011Work / Home\u2011Office Stipend | \u2022 Up to **3 remote\u2011work days per week** with manager approval.<br>\u2022 Core hours: **10:00\u202fAM\u202f\u2013\u202f4:00\u202fPM** local time.<br>\u2022 One\u2011time home\u2011office setup stipend of **$500** for ergonomics, monitors, desks. |\n| `annual_leave.md` | Annual Paid Vacation | \u2022 **20 days** of paid vacation per year.<br>\u2022 Requests must be submitted **\u2265\u202f14\u202fdays** in advance via the HR portal.<br>\u2022 Up to **5 unused days** may be carried over, expiring on **March\u202f31**. |\n\n**What is *not* covered in the internal notes (as of the current search)**  \n\n- Sabbatical\u2011leave policy  \n- Stock\u2011option or equity\u2011grant policy  \n- Gym\u2011membership or fitness\u2011stipend program  \n- Tuition\u2011reimbursement / education\u2011assistance program  \n- Relocation\u2011bonus or moving\u2011assistance policy  \n\nIf you need more detailed information on any of the missing topics, let me know and I can perform a broader search with different keywords or check other repositories of internal documentation.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
+      "actual_tools": [
+        "search_notes"
+      ],
+      "tool_match": true,
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 25558.25,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 25558.25
+    }
+  ]
+}

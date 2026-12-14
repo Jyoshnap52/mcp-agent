@@ -33,7 +33,16 @@ class NotesIndex:
         self._load_and_index()
 
     def _tokenize(self, text: str) -> list[str]:
-        return re.findall(r"\w+", text.lower())
+        raw_tokens = re.findall(r"\w+", text.lower())
+        tokens: list[str] = []
+        for tok in raw_tokens:
+            tokens.append(tok)
+            if len(tok) > 4:
+                for suffix in ("ing", "ed", "es", "s"):
+                    if tok.endswith(suffix) and len(tok) - len(suffix) >= 3:
+                        tokens.append(tok[: -len(suffix)])
+                        break
+        return tokens
 
     def _load_and_index(self) -> None:
         if not self.notes_dir.exists():
@@ -89,10 +98,18 @@ def search_notes(query: str, k: int = 3) -> str:
 
     safe_k = max(1, min(k, 10))
     results = index.search(query.strip(), k=safe_k)
+    available = ", ".join(index.filenames)
     if not results:
-        return f"No matching notes found for query: '{query}'"
+        return (
+            f"No matching notes found for query: '{query}'. "
+            f"Available indexed documents: [{available}]."
+        )
 
-    return json.dumps([r.model_dump() for r in results], indent=2)
+    payload = {
+        "matches": [r.model_dump() for r in results],
+        "available_documents": index.filenames,
+    }
+    return json.dumps(payload, indent=2)
 
 
 if __name__ == "__main__":

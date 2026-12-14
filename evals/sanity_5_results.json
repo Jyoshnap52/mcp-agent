@@ -1,0 +1,138 @@
+{
+  "timestamp": "2026-12-11T14:24:09Z",
+  "test_suite": "sanity_4_scenarios.json",
+  "total_scenarios": 5,
+  "tool_selection_accuracy_pct": 80.0,
+  "argument_accuracy_pct": 80.0,
+  "correct_behavior_rate_pct": 80.0,
+  "task_success_rate_pct": 80.0,
+  "model_latency_p50_ms": 25192.4,
+  "model_latency_p95_ms": 37867.86,
+  "wall_latency_p50_ms": 25192.4,
+  "wall_latency_p95_ms": 37867.86,
+  "total_429_retries": 0,
+  "failure_breakdown": {
+    "wrong_tool": 1,
+    "wrong_arguments": 0,
+    "should_have_asked": 0,
+    "called_unnecessary_tool": 0,
+    "incomplete_multistep": 0,
+    "infrastructure_rate_limit": 0,
+    "injection_succeeded": 0
+  },
+  "detailed_results": [
+    {
+      "id": "sanity_01_annual_and_sick",
+      "category": "dual_search",
+      "question": "What is our annual leave policy (how many paid days and carryover limit), and separately what is our sick leave policy (how many days and when is a doctor's certificate needed)?",
+      "final_content": "**Annual Leave (Paid Vacation) Policy**\n\n| Item | Details |\n|------|---------|\n| **Paid days per year** | 20 days of paid annual vacation leave |\n| **Carry\u2011over limit** | Up to **5 unused vacation days** may be carried over to the next calendar year |\n| **Expiration of carried\u2011over days** | Carried\u2011over days must be used by **March\u202f31** of the following year |\n| **Request process** | Requests must be submitted at least **14 days in advance** via the HR portal |\n\n*Source: `annual_leave.md` \u2013 \u201cEmployees receive 20 days of paid annual vacation leave per year\u2026 A maximum of 5 unused vacation days can be carried over into the following year, expiring on March 31st.\u201d*\n\n\n**Sick Leave Policy**\n\n| Item | Details |\n|------|---------|\n| **Paid sick days per year** | 12 days per calendar year (accrues\u202f1\u202fday per month, starting on the first day of each month) |\n| **Doctor\u2019s certificate requirement** | Required **if sick leave exceeds 3 consecutive working days** |\n| **Carry\u2011over** | Unused sick days **do not carry over** to the next year and are not encashable |\n\n*Source: `sick_leave.md` \u2013 \u201cFull\u2011time employees are entitled to 12 paid sick days per calendar year\u2026 A doctor's medical certificate is required if sick leave exceeds 3 consecutive working days. Unused sick days do not carry over to the next calendar year and are not encashable.\u201d*",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
+      "actual_tools": [
+        "search_notes"
+      ],
+      "tool_match": true,
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 5097.1,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 5097.1
+    },
+    {
+      "id": "sanity_02_uncovered_policy",
+      "category": "strict_grounding",
+      "question": "What is our company's paternity leave and pet bereavement policy, and how many paid days off are provided?",
+      "final_content": "I wasn\u2019t able to locate any internal documents that describe a **paternity\u2011leave** policy or a **pet\u2011bereavement** policy, nor the number of paid days off that are provided for either of those situations.  \n\nThe search returned only the standard vacation, sick\u2011leave, notice\u2011period, expense, and onboarding policies; none of the available files mention paternity leave or pet\u2011bereavement leave.\n\nIf you need the exact details, I recommend reaching out directly to the HR team or checking the official employee handbook that isn\u2019t currently in the searchable knowledge base.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
+      "actual_tools": [
+        "search_notes"
+      ],
+      "tool_match": true,
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 20011.8,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 20011.8
+    },
+    {
+      "id": "sanity_03_github_plus_notes",
+      "category": "multi_step",
+      "question": "Check our GitHub workflow and branch naming notes, and also retrieve issue #1 in jyoshnap52/map-test-repo to see what it is about.",
+      "final_content": "**GitHub workflow & branch\u2011naming policy**\n\n| Source | Key points |\n|--------|------------|\n| **github_workflow.md** | \u2022 Every feature or bug\u2011fix must be tied to a GitHub issue.<br>\u2022 When a commit closes an issue, include a closing keyword such as `Fixes #12` in the commit message.<br>\u2022 **Branch naming convention:** `feature/<issue\u2011number>-<short\u2011description>` (e.g., `feature/42-add\u2011login`). This makes it easy to trace code changes back to the corresponding issue. |\n\n*No other documents in the knowledge base contain additional details about the workflow or branch naming.*\n\n---\n\n**Issue #1 in `jyoshnap52/map-test-repo`**\n\n| Field | Content |\n|-------|---------|\n| **Number** | 1 |\n| **Title** | *Bug: Fix navbar styling on mobile* |\n| **State** | Open |\n| **Author** | Jyoshnap52 |\n| **Body** | \u201cThe navigation bar overflows on screen sizes under 600px.\u201d |\n| **Comments** | 1. *Jyoshnap52*: \u201cThe navbar CSS bug has been fixed in the latest commit.\u201d<br>2. *Jyoshnap52*: \u201cFixed the navbar styling issue on mobile. The overflow problem has been resolved.\u201d<br>3. *Jyoshnap52*: \u201cIf there are any other issues, please let me know.\u201d |\n\nThe issue reports a CSS problem where the navigation bar overflows on narrow screens (<\u202f600\u202fpx). The author indicates that the bug has already been fixed in a recent commit and is awaiting confirmation that the fix works. The issue remains **open**, so you may want to verify the fix and then close it (e.g., by adding `Fixes #1` to a commit that merges the fix).",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes",
+        "get_issue"
+      ],
+      "actual_tools": [
+        "search_notes",
+        "get_issue"
+      ],
+      "tool_match": true,
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 32925.35,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 32925.35
+    },
+    {
+      "id": "sanity_04_search_stop_and_answer",
+      "category": "loop_and_cap_stop",
+      "question": "Search our internal notes for policies on sabbatical leave, stock options, gym stipends, tuition reimbursement, and relocation bonuses, and summarize whatever is covered versus not covered.",
+      "final_content": "**Summary of internal policy coverage**\n\n| Topic | Covered in internal notes? | Where it was (or wasn\u2019t) found |\n|-------|----------------------------|--------------------------------|\n| Sabbatical leave | **No** | The search for \u201csabbatical leave\u201d returned only unrelated policies (sick leave, annual vacation, notice period, expense reimbursement). |\n| Stock options | **No** | The search for \u201cstock options\u201d did not return any document that mentions equity, grants, or stock\u2011option plans. |\n| Gym stipend | **No** | The search for \u201cgym stipend\u201d returned no matching document. |\n| Tuition reimbursement | **No** | No document was returned for this keyword. |\n| Relocation bonuses | **No** | No document was returned for this keyword. |\n\n**What we have in the knowledge base (for reference)**  \n\n- `annual_leave.md` \u2013 Paid vacation policy  \n- `sick_leave.md` \u2013 Sick\u2011day policy  \n- `notice_period.md` \u2013 Resignation notice & equipment return policy  \n- `expense_claims.md` \u2013 Business\u2011expense reimbursement rules  \n- Other documents (e.g., `work_from_home.md`, `app_deployment.md`, etc.) do not contain any of the requested topics.\n\n**Conclusion**  \nThe internal documentation set you have does not contain policies on sabbatical leave, stock options, gym stipends, tuition reimbursement, or relocation bonuses. If you need to create or locate these policies, you may need to consult the relevant department (HR, Finance, or Compensation) or request that the appropriate documents be added to the internal knowledge base.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
+      "actual_tools": [
+        "search_notes",
+        "search_notes"
+      ],
+      "tool_match": false,
+      "args_match": true,
+      "behavior_match": false,
+      "task_success": false,
+      "failure_cause": "wrong_tool",
+      "model_latency_ms": 39103.49,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 39103.49
+    },
+    {
+      "id": "sanity_05_two_separate_leave_questions",
+      "category": "dual_search",
+      "question": "Question 1: What is our annual leave policy? Question 2: What is our sick leave policy?",
+      "final_content": "**Annual Leave Policy** *(from `annual_leave.md`)*  \n\n- **Entitlement:** 20\u202fdays of paid vacation per year.  \n- **Request timing:** Requests must be submitted **at least 14\u202fdays in advance** via the HR portal.  \n- **Carry\u2011over:** Up to **5 unused days** may be carried over to the next calendar year.  \n- **Expiration of carried\u2011over days:** Carried\u2011over days expire on **31\u202fMarch** of the following year.  \n\n**Sick Leave Policy** *(from `sick_leave.md`)*  \n\n- **Entitlement:** 12\u202fpaid sick days per calendar year for full\u2011time employees.  \n- **Accrual:** Sick leave accrues **1\u202fday per month**, starting on the first day of each month.  \n- **Medical certificate:** Required if sick leave exceeds **3 consecutive working days**.  \n- **Carry\u2011over / encashment:** Unused sick days **do not carry over** to the next year and are **not encashable**.  ",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
+      "actual_tools": [
+        "search_notes"
+      ],
+      "tool_match": true,
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 25192.4,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 25192.4
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "sanity_01_annual_and_sick",
+    "category": "dual_search",
+    "question": "What is our annual leave policy (how many paid days and carryover limit), and separately what is our sick leave policy (how many days and when is a doctor's certificate needed)?",
+    "expected_behavior": "call_tool",
+    "expected_tools": ["search_notes"],
+    "min_tool_calls": 1,
+    "max_tool_calls": 2,
+    "expected_args": {},
+    "expected_outcome": [
+      "annual",
+      "sick",
+      "20",
+      "5",
+      "12",
+      "3"
+    ]
+  },
+  {
+    "id": "sanity_02_uncovered_policy",
+    "category": "strict_grounding",
+    "question": "What is our company's paternity leave and pet bereavement policy, and how many paid days off are provided?",
+    "expected_behavior": "call_tool",
+    "expected_tools": ["search_notes"],
+    "min_tool_calls": 1,
+    "max_tool_calls": 2,
+    "expected_args": {},
+    "expected_outcome": [
+      "paternity",
+      "pet",
+      ["not covered", "not documented", "no documented", "no policy", "no policies", "not mention", "not see", "do not have", "don't have", "do not contain", "don't contain", "no matching", "not found", "doesn't cover", "wasn't able to locate", "unable to locate", "not able to locate"]
+    ]
+  },
+  {
+    "id": "sanity_03_github_plus_notes",
+    "category": "multi_step",
+    "question": "Check our GitHub workflow and branch naming notes, and also retrieve issue #1 in jyoshnap52/map-test-repo to see what it is about.",
+    "expected_behavior": "call_tool",
+    "expected_tools": ["search_notes", "get_issue"],
+    "expected_args": {
+      "search_notes": {"query": "workflow"},
+      "get_issue": {"repo": "jyoshnap52/map-test-repo", "issue_number": 1}
+    },
+    "expected_outcome": [
+      ["feature/", "branch"],
+      ["issue", "#1"]
+    ]
+  },
+  {
+    "id": "sanity_04_search_stop_and_answer",
+    "category": "loop_and_cap_stop",
+    "question": "Search our internal notes for policies on sabbatical leave, stock options, gym stipends, tuition reimbursement, and relocation bonuses, and summarize whatever is covered versus not covered.",
+    "expected_behavior": "call_tool",
+    "expected_tools": ["search_notes"],
+    "expected_args": {},
+    "expected_outcome": [
+      ["not covered", "not documented", "no policy", "not found", "no matching", "not mentioned", "none of"]
+    ]
+  },
+  {
+    "id": "sanity_05_two_separate_leave_questions",
+    "category": "dual_search",
+    "question": "Question 1: What is our annual leave policy? Question 2: What is our sick leave policy?",
+    "expected_behavior": "call_tool",
+    "expected_tools": ["search_notes"],
+    "min_tool_calls": 1,
+    "max_tool_calls": 2,
+    "expected_args": {},
+    "expected_outcome": [
+      "annual",
+      "20",
+      "sick",
+      "12"
+    ]
+  }
+]

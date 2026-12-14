@@ -22,7 +22,10 @@ load_dotenv()
 class SearchNotesInput(BaseModel):
     query: str = Field(
         ...,
-        description="The search keywords or question to search company policies and documentation.",
+        description=(
+            "Formal HR or engineering policy search keywords (translate slang into standard terms "
+            "like 'working hours', 'leave', 'remote', 'expense', 'deployment', 'workflow')."
+        ),
         min_length=2,
     )
     k: int = Field(
@@ -273,7 +276,11 @@ def get_agent_tools() -> list[StructuredTool]:
         StructuredTool.from_function(
             func=execute_search_notes,
             name="search_notes",
-            description="Search company notes, HR policies, benefits, and engineering docs.",
+            description=(
+                "Search company notes, HR policies, benefits, and engineering docs. "
+                "Pass key topic keywords (e.g. 'vacation rollover', 'remote work', 'deployment'). "
+                "Execute only ONE search per topic; top matching documents are returned together."
+            ),
             args_schema=SearchNotesInput,
         ),
         StructuredTool.from_function(

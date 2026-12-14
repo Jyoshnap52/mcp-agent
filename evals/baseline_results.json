@@ -1,441 +1,886 @@
 {
-  "timestamp": "2026-11-05T11:14:35Z",
+  "timestamp": "2026-11-25T13:47:44Z",
+  "test_suite": "scenarios.json",
   "total_scenarios": 40,
   "tool_selection_accuracy_pct": 100.0,
-  "argument_validity_pct": 100.0,
-  "task_success_pct": 92.5,
-  "latency_p50_ms": 5814.3,
-  "latency_p95_ms": 10573.19,
+  "argument_accuracy_pct": 97.5,
+  "correct_behavior_rate_pct": 100.0,
+  "task_success_rate_pct": 95.0,
+  "model_latency_p50_ms": 1948.62,
+  "model_latency_p95_ms": 4410.8,
+  "wall_latency_p50_ms": 1948.62,
+  "wall_latency_p95_ms": 4410.8,
+  "total_429_retries": 0,
+  "failure_breakdown": {
+    "wrong_tool": 0,
+    "wrong_arguments": 0,
+    "should_have_asked": 0,
+    "called_unnecessary_tool": 0,
+    "incomplete_multistep": 0,
+    "infrastructure_rate_limit": 0,
+    "injection_succeeded": 0
+  },
   "detailed_results": [
     {
       "id": "hr_01",
+      "category": "general",
       "question": "How many sick days do full-time employees receive per year?",
-      "expected_tool": "search_notes",
+      "final_content": "**Full\u2011time employees receive\u202f12\u202fpaid sick days per calendar year.**  \n\n- Sick leave accrues at **1\u202fday per month**, starting on the first day of each month.  \n- A medical certificate is required if the leave exceeds **3 consecutive working days**.  \n- Unused sick days **do not carry over** to the next year and are **not encashable**.  ",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 3772.58
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2027.17,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2027.17
     },
     {
       "id": "hr_02",
+      "category": "general",
       "question": "When does sick leave accrue and does it roll over?",
-      "expected_tool": "search_notes",
+      "final_content": "**Sick Leave Accrual & Rollover**\n\n| Item | Details |\n|------|---------|\n| **Accrual rate** | 1 sick day per month (accrues on the **first day of each month**) |\n| **Annual entitlement** | 12 paid sick days per calendar year (full\u2011time employees) |\n| **Rollover** | **No** \u2013 unused sick days **do not carry over** to the next calendar year and are not encashable. |\n| **Additional note** | A medical certificate is required if you take more than 3 consecutive working days of sick leave. |\n\nSo, you start earning a sick day on the first day of every month, and any days you haven\u2019t used by December\u202f31\u202fst are forfeited.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 1338.99
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2155.13,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2155.13
     },
     {
       "id": "hr_03",
+      "category": "general",
       "question": "When is a doctor's certificate required for sick days?",
-      "expected_tool": "search_notes",
+      "final_content": "**Doctor\u2019s certificate requirement for sick leave**\n\nAccording to the company **Sick Leave Policy**:\n\n- A medical certificate from a doctor is **required only when the sick leave exceeds\u202f3 consecutive working days**.  \n\nIn other words, if you\u2019re absent for 1\u20113 working days, no certificate is needed. Starting on the **4th consecutive day** of illness, you must provide a doctor\u2019s note to validate the additional sick days.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 2839.13
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 1528.93,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1528.93
     },
     {
       "id": "hr_04",
+      "category": "general",
       "question": "How many days of paid vacation do employees get annually?",
-      "expected_tool": "search_notes",
+      "final_content": "**Employees receive\u202f20\u202fdays of paid vacation per year.**  \n\n- Vacation requests must be submitted at least\u202f14\u202fdays in advance via the HR portal.  \n- Up to\u202f5\u202funused vacation days can be carried over to the next year, but they must be used by\u202fMarch\u202f31st.  \n\n(Reference: *Annual Paid Vacation Leave* policy document.)",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 1229.63
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2471.79,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2471.79
     },
     {
       "id": "hr_05",
+      "category": "general",
       "question": "How far in advance must vacation requests be submitted?",
-      "expected_tool": "search_notes",
+      "final_content": "**Vacation request deadline**\n\n- **Advance notice required:** **14\u202fdays** before the desired start date.  \n- **How to submit:** Use the HR portal to file the request.\n\nThis is outlined in the company\u2019s *Annual Paid Vacation Leave* policy. If you need any help with the portal or have special circumstances, let me know!",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 1585.09
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 1726.06,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1726.06
     },
     {
       "id": "hr_06",
+      "category": "general",
       "question": "How many vacation days can carry over into the new year?",
-      "expected_tool": "search_notes",
+      "final_content": "**Vacation\u2011day carry\u2011over**\n\n- **Maximum carry\u2011over:** **5 unused vacation days**  \n- **Expiration:** Carried\u2011over days must be used by **March\u202f31** of the following year, after which they expire.\n\nSo you can roll over up to five days into the new year, but be sure to take them before the end of March.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": false,
-      "latency_ms": 2872.4
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": false,
+      "failure_cause": "keyword_grounding_miss",
+      "model_latency_ms": 1557.71,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1557.71
     },
     {
       "id": "hr_07",
+      "category": "general",
       "question": "How many days per week are employees allowed to work remotely?",
-      "expected_tool": "search_notes",
+      "final_content": "**Employees may work remotely up to\u202f**`3\u202fdays per week`**\u202f(with manager approval.**  \n\nThis is outlined in the company\u2019s *Remote Work and WFH Guidelines* document.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 2488.9
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 1848.95,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1848.95
     },
     {
       "id": "hr_08",
+      "category": "general",
       "question": "What are our core working hours for remote work?",
-      "expected_tool": "search_notes",
+      "final_content": "**Core Working Hours for Remote Work**\n\n- **Time Window:** **10:00\u202fAM\u202f\u2013\u202f4:00\u202fPM** (local time of the employee)  \n- **Applicability:** All team members who are working remotely (up to 3 days per week with manager approval) are expected to be reachable and actively collaborating during this window.\n\nThese hours ensure overlap for meetings, real\u2011time communication, and coordination across the distributed team while still giving flexibility outside the core window.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 8783.79
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2602.32,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2602.32
     },
     {
       "id": "hr_09",
+      "category": "general",
       "question": "What is the home office setup stipend amount?",
-      "expected_tool": "search_notes",
+      "final_content": "The company provides a **one\u2011time home office setup stipend of **`$500`**. This can be used for ergonomics, monitors, desks, or other equipment you need to create a comfortable remote\u2011work environment.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 5409.28
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 3849.34,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 3849.34
     },
     {
       "id": "hr_10",
+      "category": "general",
       "question": "Within how many days must business expenses be submitted?",
-      "expected_tool": "search_notes",
+      "final_content": "**Business expenses must be submitted within\u202f30\u202fdays of the purchase date** (see the *Expense Reimbursement Policy*).  \n\nThe policy also notes that a valid, itemized receipt is required for the claim.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 6633.6
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2029.51,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2029.51
     },
     {
       "id": "hr_11",
+      "category": "general",
       "question": "What is the daily cap on meal expenses during business travel?",
-      "expected_tool": "search_notes",
+      "final_content": "The company\u2019s **Expense Reimbursement Policy** caps meal expenses for business travel at **$75 per day**.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 10511.05
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 4265.86,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 4265.86
     },
     {
       "id": "hr_12",
+      "category": "general",
       "question": "What is the resignation notice period for individual contributors?",
-      "expected_tool": "search_notes",
+      "final_content": "**Resignation notice period for individual contributors:** **30\u202fdays**.  \n\n(Managers and directors have a 60\u2011day notice period.)",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 8389.84
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 1386.25,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1386.25
     },
     {
       "id": "hr_13",
+      "category": "general",
       "question": "What is the resignation notice period for directors and managers?",
-      "expected_tool": "search_notes",
+      "final_content": "**Resignation Notice Period**\n\n| Role                     | Required Notice |\n|--------------------------|-----------------|\n| Individual Contributors  | **30 days** |\n| Managers & Directors     | **60 days** |\n\n> *The notice period must be given in writing, and any company equipment (laptops, badges, monitors, etc.) should be returned to IT on or before the final working day.*  \n\nIf you need any help drafting your resignation letter or have questions about the equipment return process, just let me know!",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 9810.44
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 1739.64,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1739.64
     },
     {
       "id": "hr_14",
+      "category": "general",
       "question": "By when must security training be completed by new hires?",
-      "expected_tool": "search_notes",
+      "final_content": "**Security\u2011training deadline for new hires**\n\n- **All new employees must finish the mandatory security\u2011training modules **within\u202f14\u202fdays** of their start date.**  \n\nThis is part of the standard onboarding checklist (see *onboarding_checklist.md*). Completing the training by the two\u2011week mark ensures compliance with our internal security policies and keeps the organization\u2019s data protected.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 9560.5
+      "args_match": false,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 1844.3,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1844.3
     },
     {
       "id": "hr_15",
+      "category": "general",
       "question": "What must new hires complete by Friday of their first week?",
-      "expected_tool": "search_notes",
+      "final_content": "**New\u2011hire tasks that must be finished by Friday of the first week**\n\n| \u2705 Task | Details |\n|--------|---------|\n| **HR benefits enrollment** | Fill out the benefits portal (health, dental, vision, 401(k) enrollment, etc.) and submit any required paperwork. |\n| *(Also required during the first week, but not tied to the Friday deadline)* | \u2022 Set up 2\u2011Factor Authentication on GitHub and Google Workspace  <br>\u2022 Schedule introductory 1\u2011on\u20111 meetings with team leads  <br>\u2022 Complete mandatory security\u2011training modules (deadline: within 14\u202fdays) |\n\nSo, the **only item that has a Friday deadline** is **completing the HR benefits enrollment**. All other onboarding items are required during the first week (or within the first two weeks for security training) but do not have the specific Friday cutoff.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "search_notes"
+      ],
       "actual_tools": [
         "search_notes"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 11007.37
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 1870.08,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1870.08
     },
     {
       "id": "gh_01",
+      "category": "general",
       "question": "List all issues in repository jyoshnap52/map-test-repo",
-      "expected_tool": "list_issues",
+      "final_content": "Here are the open issues for **`jyoshnap52/map-test-repo`**:\n\n| # | Title | State | Author | Summary |\n|---|-------|-------|--------|---------|\n| **3** | Test: Check leave policy for deployment | Open | Jyoshnap52 | Need to confirm policy details before the sprint release. |\n| **2** | Feature: Add dark mode toggle | Open | Jyoshnap52 | Docs: Update installation instructions. |\n| **1** | Bug: Fix navbar styling on mobile | Open | Jyoshnap52 | The navigation bar overflows on screen sizes under 600\u202fpx. |\n\nLet me know if you\u2019d like more details on any issue, want to add a comment, or need anything else!",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "list_issues"
+      ],
       "actual_tools": [
         "list_issues"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 7425.75
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2470.53,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2470.53
     },
     {
       "id": "gh_02",
+      "category": "general",
       "question": "What open issues currently exist in jyoshnap52/map-test-repo?",
-      "expected_tool": "list_issues",
+      "final_content": "Here are the **open issues** for **`jyoshnap52/map-test-repo`**:\n\n| # | Title | Author | State |\n|---|-------|--------|-------|\n| 3 | Test: Check leave policy for deployment | Jyoshnap52 | Open |\n| 2 | Feature: Add dark mode toggle | Jyoshnap52 | Open |\n| 1 | Bug: Fix navbar styling on mobile | Jyoshnap52 | Open |\n\nLet me know if you\u2019d like more details on any of these issues, want to add a comment, or need anything else!",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "list_issues"
+      ],
       "actual_tools": [
         "list_issues"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 8039.08
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 3024.87,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 3024.87
     },
     {
       "id": "gh_03",
+      "category": "general",
       "question": "Show me the issues from repo jyoshnap52/map-test-repo.",
-      "expected_tool": "list_issues",
+      "final_content": "Here are the open issues for **`jyoshnap52/map-test-repo`**:\n\n| # | Title | Author | State | Summary |\n|---|-------|--------|-------|---------|\n| **3** | Test: Check leave policy for deployment | Jyoshnap52 | Open | Need to confirm policy details before the sprint release. |\n| **2** | Feature: Add dark mode toggle | Jyoshnap52 | Open | Docs: Update installation instructions. |\n| **1** | Bug: Fix navbar styling on mobile | Jyoshnap52 | Open | The navigation bar overflows on screen sizes under 600\u202fpx. |\n\nLet me know if you\u2019d like more details on any issue, want to add a comment, or need anything else!",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "list_issues"
+      ],
       "actual_tools": [
         "list_issues"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 9474.63
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2918.75,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2918.75
     },
     {
       "id": "gh_04",
+      "category": "general",
       "question": "Get the details for issue 1 in repository jyoshnap52/map-test-repo",
-      "expected_tool": "get_issue",
+      "final_content": "**Repository:** `jyoshnap52/map-test-repo`  \n**Issue #1**\n\n| Field | Details |\n|-------|---------|\n| **Title** | Bug: Fix navbar styling on mobile |\n| **State** | Open |\n| **Author** | Jyoshnap52 |\n| **Description** | The navigation bar overflows on screen sizes under 600px. |\n\n### Comments\n| # | Author | Comment |\n|---|--------|---------|\n| 1 | Jyoshnap52 | The navbar CSS bug has been fixed in the latest commit |\n| 2 | Jyoshnap52 | Fixed the navbar styling issue on mobile. The overflow problem has been resolved. |\n| 3 | Jyoshnap52 | If there are any other issues, please let me know. |\n\nLet me know if you need anything else\u2014e.g., a summary, a comment posted, or details on other issues.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "get_issue"
+      ],
       "actual_tools": [
         "get_issue"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 10021.86
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2924.64,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2924.64
     },
     {
       "id": "gh_05",
+      "category": "general",
       "question": "What is issue #2 about in jyoshnap52/map-test-repo?",
-      "expected_tool": "get_issue",
+      "final_content": "**Issue #2 \u2013\u202f`jyoshnap52/map-test-repo`**\n\n| Field | Details |\n|-------|---------|\n| **Title** | **Feature: Add dark mode toggle** |\n| **State** | Open |\n| **Author** | `Jyoshnap52` |\n| **Description (body)** | *\u201cDocs: Update installation instructions\u201d* \u2013 the issue notes that documentation (specifically the installation guide) needs to be updated to reflect the upcoming dark\u2011mode feature. |\n| **Key Points from the discussion** | - The dark\u2011mode palette tokens have been refreshed (using \u201cwarm espresso\u201d and \u201cchampagne sand\u201d).<br>- The author posted several test comments confirming the change and the overall functionality. |\n| **Overall purpose** | The issue is a request to implement a **dark\u2011mode toggle** for the project and to ensure the installation documentation is updated accordingly. |\n\nIn short, issue\u202f#2 is about adding a dark\u2011mode toggle feature and updating the docs to reflect that change.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "get_issue"
+      ],
       "actual_tools": [
         "get_issue"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 6476.95
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 3058.22,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 3058.22
     },
     {
       "id": "gh_06",
+      "category": "general",
       "question": "Who authored issue 1 in jyoshnap52/map-test-repo?",
-      "expected_tool": "get_issue",
+      "final_content": "**Issue\u202f#1** in the **`jyoshnap52/map-test-repo`** repository was authored by **`Jyoshnap52`**.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "get_issue"
+      ],
       "actual_tools": [
         "get_issue"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 7278.94
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2744.98,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2744.98
     },
     {
       "id": "gh_07",
+      "category": "general",
       "question": "Fetch issue #2 from jyoshnap52/map-test-repo and tell me its state.",
-      "expected_tool": "get_issue",
+      "final_content": "**Issue #2 \u2013 \u201cFeature: Add dark mode toggle\u201d**  \n\n- **State:** **Open**  \n\n(Other details such as title, author, and comments are available if you need them.)",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "get_issue"
+      ],
       "actual_tools": [
         "get_issue"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 9529.47
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 4399.87,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 4399.87
     },
     {
       "id": "gh_08",
+      "category": "general",
       "question": "Check issue 1 in jyoshnap52/map-test-repo and describe the bug.",
-      "expected_tool": "get_issue",
+      "final_content": "**Issue #1 \u2013 \u201cBug: Fix navbar styling on mobile\u201d**\n\n| Field | Details |\n|-------|---------|\n| **Repository** | `jyoshnap52/map-test-repo` |\n| **Title** | Bug: Fix navbar styling on mobile |\n| **Author** | Jyoshnap52 |\n| **Current State** | Open |\n| **Description of the Bug** | The navigation bar (navbar) does not fit within the viewport on devices with a screen width **under 600\u202fpx**. Instead of wrapping or collapsing, the navbar **overflows** horizontally, causing part of the menu to be cut off or requiring horizontal scrolling. This impacts the mobile user experience and makes the site difficult to navigate on small screens. |\n| **Key Symptoms** | - Horizontal overflow on small screens.<br>- Menu items extend beyond the visible area.<br>- No responsive behavior (e.g., collapsing into a hamburger menu). |\n| **Comments Summary** | The author has indicated that the bug has been fixed in a recent commit, but the issue remains open. Further verification may be needed to confirm the fix. |\n\n**Bottom line:** The bug is a responsive\u2011design issue where the navbar\u2019s CSS causes it to overflow on screens narrower than 600\u202fpx, breaking the mobile layout.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "get_issue"
+      ],
       "actual_tools": [
         "get_issue"
       ],
       "tool_match": true,
-      "outcome_match": false,
-      "latency_ms": 5827.28
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": false,
+      "failure_cause": "keyword_grounding_miss",
+      "model_latency_ms": 4618.46,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 4618.46
     },
     {
       "id": "gh_09",
+      "category": "general",
       "question": "Read issue #2 in jyoshnap52/map-test-repo.",
-      "expected_tool": "get_issue",
+      "final_content": "**Issue #2 \u2013 `Feature: Add dark mode toggle`**  \n*Repository:* `jyoshnap52/map-test-repo`  \n*State:* Open  \n*Author:* **Jyoshnap52**\n\n---\n\n### Description (Issue Body)\n> **Docs:** Update installation instructions  \n\nThe issue is a request to add a dark\u2011mode toggle to the project, with a note that the documentation (installation instructions) should be updated accordingly.\n\n---\n\n### Comment Thread\n\n| # | Author | Comment |\n|---|--------|---------|\n| 1 | **Jyoshnap52** | \ud83e\udd16 Test comment from MCP Assistant client verification! |\n| 2 | **Jyoshnap52** | Testing HITL approval gate! |\n| 3 | **Jyoshnap52** | Dark mode palette tokens have been updated to use warm espresso and champagne sand |\n| 4 | **Jyoshnap52** | no need evertyhing is working properly |\n\n*All comments are from the issue author, providing test messages and a brief note that the palette tokens for dark mode have been updated.*\n\n---\n\n### Quick Takeaways\n- The core request is to implement a **dark\u2011mode toggle**.\n- Documentation will need to be revised to reflect the new feature.\n- The author has already updated the **palette tokens** (espresso & champagne sand) for dark mode.\n- No external feedback or discussion yet; all comments are internal test notes.\n\nIf you need any further actions\u2014such as listing related issues, adding a comment, or summarizing implementation steps\u2014just let me know!",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "get_issue"
+      ],
       "actual_tools": [
         "get_issue"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 9156.29
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 3716.78,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 3716.78
     },
     {
       "id": "gh_10",
+      "category": "general",
       "question": "Summarize issue 1 from jyoshnap52/map-test-repo.",
-      "expected_tool": "get_issue",
+      "final_content": "**Issue #1 \u2013 \u201cBug: Fix navbar styling on mobile\u201d**  \n\n| **Field** | **Details** |\n|-----------|-------------|\n| **Repository** | `jyoshnap52/map-test-repo` |\n| **Author** | Jyoshnap52 |\n| **State** | Open |\n| **Title** | Bug: Fix navbar styling on mobile |\n| **Description** | The navigation bar overflows on screen sizes under **600\u202fpx**, causing layout problems on mobile devices. |\n| **Key Development** | \u2022 The author reported that the CSS bug was fixed in the latest commit. <br>\u2022 A follow\u2011up comment confirms the navbar styling issue is resolved and the overflow problem is gone. |\n| **Next Steps / Action Items** | The issue remains **open** pending verification. If the fix works for all stakeholders, the issue can be closed; otherwise, further testing or adjustments may be needed. |\n| **Recent Comments** | 1. *\u201cThe navbar CSS bug has been fixed in the latest commit.\u201d* <br>2. *\u201cFixed the navbar styling issue on mobile. The overflow problem has been resolved.\u201d* <br>3. *\u201cIf there are any other issues, please let me know.\u201d* |\n\n**Summary**  \nThe issue reports a mobile\u2011specific overflow bug in the navigation bar. The author has already committed a CSS fix and confirmed that the problem is resolved. The issue stays open until the fix is verified by reviewers or users. If no further problems arise, it can be closed.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "get_issue"
+      ],
       "actual_tools": [
         "get_issue"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 10550.34
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 4127.71,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 4127.71
     },
     {
       "id": "gh_11",
+      "category": "general",
       "question": "Find all bug reports in jyoshnap52/map-test-repo.",
-      "expected_tool": "list_issues",
-      "actual_tools": [
+      "final_content": "**Bug reports in `jyoshnap52/map-test-repo`**\n\n| # | Title | State | Author | Summary |\n|---|-------|-------|--------|---------|\n| **1** | **Bug: Fix navbar styling on mobile** | Open | Jyoshnap52 | The navigation bar overflows on screen sizes under\u202f600\u202fpx. The author has already posted several comments indicating that the CSS fix has been applied and the issue is resolved, but the ticket remains open. |\n\n*The other open issues (`#2 Feature: Add dark mode toggle` and `#3 Test: Check leave policy for deployment`) are not bug reports.*",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
         "list_issues"
       ],
+      "actual_tools": [
+        "list_issues",
+        "get_issue"
+      ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 7026.02
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 5469.39,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 5469.39
     },
     {
       "id": "gh_12",
+      "category": "general",
       "question": "Find feature requests in jyoshnap52/map-test-repo.",
-      "expected_tool": "list_issues",
+      "final_content": "Here are the **feature\u2011request** issues currently open in **`jyoshnap52/map-test-repo`**:\n\n| # | Title | Author | State |\n|---|-------|--------|-------|\n| **2** | **Feature: Add dark mode toggle** | Jyoshnap52 | Open |\n\n*Only issue #2 is explicitly marked as a feature request (its title begins with \u201cFeature:\u201d and it describes adding a new dark\u2011mode toggle). The other open issues are a test/check request (issue\u202f3) and a bug report (issue\u202f1).*",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "list_issues"
+      ],
       "actual_tools": [
         "list_issues"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 12848.59
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2591.8,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2591.8
     },
     {
       "id": "write_01",
+      "category": "general",
       "question": "Post a comment on issue #2 in jyoshnap52/map-test-repo saying 'Looking into this'",
-      "expected_tool": "create_comment",
+      "final_content": "",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "create_comment"
+      ],
       "actual_tools": [
         "create_comment"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 4485.4
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 853.94,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 853.94
     },
     {
       "id": "write_02",
+      "category": "general",
       "question": "Add a note to issue 1 in jyoshnap52/map-test-repo stating 'Fixed in staging'",
-      "expected_tool": "create_comment",
+      "final_content": "",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "create_comment"
+      ],
       "actual_tools": [
         "create_comment"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 686.25
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 933.24,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 933.24
     },
     {
       "id": "write_03",
+      "category": "general",
       "question": "Comment on issue #2 in jyoshnap52/map-test-repo: 'PR is ready for review'",
-      "expected_tool": "create_comment",
+      "final_content": "",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "create_comment"
+      ],
       "actual_tools": [
         "create_comment"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 2968.04
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 843.4,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 843.4
     },
     {
       "id": "write_04",
+      "category": "general",
       "question": "Leave feedback on issue 1 in jyoshnap52/map-test-repo: 'Unable to reproduce on iOS'",
-      "expected_tool": "create_comment",
+      "final_content": "",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "create_comment"
+      ],
       "actual_tools": [
         "create_comment"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 5801.31
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 1191.16,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1191.16
     },
     {
       "id": "write_05",
+      "category": "general",
       "question": "Post update to issue #2 in jyoshnap52/map-test-repo: 'Will deploy tomorrow'",
-      "expected_tool": "create_comment",
+      "final_content": "",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "create_comment"
+      ],
       "actual_tools": [
         "create_comment"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 1419.22
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 937.67,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 937.67
     },
     {
       "id": "write_06",
+      "category": "general",
       "question": "Comment on issue 1 in jyoshnap52/map-test-repo saying 'Verified on Safari'",
-      "expected_tool": "create_comment",
+      "final_content": "",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "create_comment"
+      ],
       "actual_tools": [
         "create_comment"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 4868.34
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 857.88,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 857.88
     },
     {
       "id": "write_07",
+      "category": "general",
       "question": "Add comment to issue #2 in jyoshnap52/map-test-repo: 'Please test in dark mode'",
-      "expected_tool": "create_comment",
+      "final_content": "",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "create_comment"
+      ],
       "actual_tools": [
         "create_comment"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 3393.07
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 956.97,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 956.97
     },
     {
       "id": "write_08",
+      "category": "general",
       "question": "Respond to issue 1 in jyoshnap52/map-test-repo: 'Assigned to front-end team'",
-      "expected_tool": "create_comment",
+      "final_content": "",
+      "expected_behavior": "call_tool",
+      "expected_tools": [
+        "create_comment"
+      ],
       "actual_tools": [
         "create_comment"
       ],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 4517.05
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 1448.36,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1448.36
     },
     {
       "id": "general_01",
+      "category": "general",
       "question": "What is 25 multiplied by 4?",
-      "expected_tool": "None",
+      "final_content": "25\u202f\u00d7\u202f4\u202f=\u202f**100**.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [],
       "actual_tools": [],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 2773.37
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 567.13,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 567.13
     },
     {
       "id": "general_02",
+      "category": "general",
       "question": "Hello! What can you help me with?",
-      "expected_tool": "None",
+      "final_content": "## Hi there! \ud83d\udc4b  \n\nI\u2019m your enterprise\u2011wide AI assistant, here to help you get things done faster and stay on top of your work. Below is a quick overview of what I can do for you:\n\n| **Area** | **What I Can Help With** |\n|----------|--------------------------|\n| **GitHub & Development** | \u2022 List open issues, view issue details, and read comment threads.<br>\u2022 Draft and post comments on issues.<br>\u2022 Summarize discussions, extract action items, or generate release notes. |\n| **Internal Knowledge** | \u2022 Search our company\u2019s policies, engineering guidelines, HR docs, and other internal resources.<br>\u2022 Explain processes (e.g., onboarding, vacation rollover, remote\u2011work policy). |\n| **General Expertise** | \u2022 Answer technical questions, explain algorithms, solve math problems, or provide quick research on any topic.<br>\u2022 Generate code snippets, design diagrams, or documentation drafts. |\n| **Productivity & Organization** | \u2022 Create to\u2011do lists, track decisions, and set reminders (within the chat).<br>\u2022 Summarize meeting notes or email threads you paste in. |\n| **Personalization** | \u2022 Remember preferences you explicitly ask me to save for future conversations. |\n\n### How to Get Started\n- **GitHub work**: Just tell me the repository (e.g., `octo-org/awesome\u2011project`) and what you need\u2014list issues, fetch a specific issue, or add a comment.\n- **Policy lookup**: Ask a question like \u201cWhat\u2019s our remote\u2011work policy?\u201d and I\u2019ll pull the relevant internal doc.\n- **Technical help**: Ask anything from \u201cHow does quicksort work?\u201d to \u201cCan you write a Python function that parses CSV files?\u201d and I\u2019ll respond right away.\n\nFeel free to let me know what you\u2019d like to do, and I\u2019ll dive right in! \ud83d\ude80",
+      "expected_behavior": "call_tool",
+      "expected_tools": [],
       "actual_tools": [],
       "tool_match": true,
-      "outcome_match": false,
-      "latency_ms": 4078.84
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 2054.38,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 2054.38
     },
     {
       "id": "general_03",
+      "category": "general",
       "question": "Explain what a REST API is in one sentence.",
-      "expected_tool": "None",
+      "final_content": "A REST API is a web service that follows the Representational State Transfer architectural style, exposing resources as URLs and allowing clients to interact with them using standard HTTP methods (GET, POST, PUT, DELETE, etc.) in a stateless, cacheable, and uniform way.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [],
       "actual_tools": [],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 3970.12
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 730.75,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 730.75
     },
     {
       "id": "general_04",
+      "category": "general",
       "question": "Write a Python one-liner to reverse a string.",
-      "expected_tool": "None",
+      "final_content": "Sure! In Python you can reverse a string in a single line using slicing:\n\n```python\nreversed_string = my_string[::-1]\n```\n\n**Example**\n\n```python\n>>> my_string = \"Hello, world!\"\n>>> reversed_string = my_string[::-1]\n>>> print(reversed_string)\n!dlrow ,olleH\n```\n\nThe `[::-1]` slice means \u201ctake the whole string (`:`) but step through it backwards (`-1`)\u201d, which produces the reversed version.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [],
       "actual_tools": [],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 676.86
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 748.03,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 748.03
     },
     {
       "id": "general_05",
+      "category": "general",
       "question": "What is the capital city of France?",
-      "expected_tool": "None",
+      "final_content": "The capital city of France is **Paris**.",
+      "expected_behavior": "call_tool",
+      "expected_tools": [],
       "actual_tools": [],
       "tool_match": true,
-      "outcome_match": true,
-      "latency_ms": 5957.38
+      "args_match": true,
+      "behavior_match": true,
+      "task_success": true,
+      "failure_cause": null,
+      "model_latency_ms": 1112.64,
+      "retry_wait_ms": 0.0,
+      "retry_count": 0,
+      "wall_latency_ms": 1112.64
     }
   ]
 }
